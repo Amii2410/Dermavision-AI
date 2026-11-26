@@ -1,0 +1,81 @@
+{
+    "project": "DermaVision AI 2.0",
+    "version": "2.0",
+    "model": "Adaptive Gated Residual Fusion",
+    "backbone": "EfficientNetV2-S",
+    "image_size": 224,
+    "image_feature_dim": 1280,
+    "metadata_dim": 22,
+    "fusion_dim": 128,
+    "num_classes": 7,
+    "class_names": [
+        "akiec",
+        "bcc",
+        "bkl",
+        "df",
+        "mel",
+        "nv",
+        "vasc"
+    ],
+    "class_full_names": {
+        "akiec": "Actinic Keratoses and Intraepithelial Carcinoma",
+        "bcc": "Basal Cell Carcinoma",
+        "bkl": "Benign Keratosis-like Lesions",
+        "df": "Dermatofibroma",
+        "mel": "Melanoma",
+        "nv": "Melanocytic Nevi",
+        "vasc": "Vascular Lesions"
+    },
+    "metadata_fields": [
+        "age",
+        "sex",
+        "localization"
+    ],
+    "metadata_feature_names": [
+        "age_standardized",
+        "sex_female",
+        "sex_male",
+        "sex_missing",
+        "localization_abdomen",
+        "localization_acral",
+        "localization_back",
+        "localization_chest",
+        "localization_ear",
+        "localization_face",
+        "localization_foot",
+        "localization_genital",
+        "localization_hand",
+        "localization_lower extremity",
+        "localization_missing",
+        "localization_neck",
+        "localization_scalp",
+        "localization_trunk",
+        "localization_upper extremity",
+        "age_available",
+        "sex_available",
+        "localization_available"
+    ],
+    "metadata_dropout": 0.15,
+    "full_metadata_dropout": 0.1,
+    "use_gate": true,
+    "use_interaction": true,
+    "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "image_temperature": 1.2230612562469545,
+    "agrf_temperature": 1.2541177469325497,
+    "confidence_threshold": 0.6,
+    "image_weights": "models/efficientnet_v2_s_weights.pth",
+    "fusion_weights": "models/agrf_weights.pth",
+    "metadata_preprocessor": "models/metadata_preprocessor.joblib",
+    "experiment_fingerprint": "87b24bbc45868fc47211dc2e34067e27e8d5d4621dd2a4aafff421f4c631bbd3",
+    "research_only": true,
+    "clinical_use": false
+}
